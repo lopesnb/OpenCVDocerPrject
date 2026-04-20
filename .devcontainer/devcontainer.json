@@ -1,0 +1,26 @@
+{
+    "name": "Raspberry Pi 5 C++ Industrial Env",
+    "build": {
+        "dockerfile": "../Dockerfile"
+    },
+    // コンテナ内で便利な拡張機能を自動インストール
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-vscode.cpptools",
+                "ms-vscode.cmake-tools",
+                "twxs.cmake"
+            ]
+        }
+    },
+    // ★ここが重要：ラズパイのハードウェア（画面・カメラ・シリアル）を箱に繋ぐ設定
+    "runArgs": [
+        "--privileged",          // ハードウェアへの全アクセス権限
+        "--net=host",            // ネットワーク（PLC通信など）をホストと共有
+        "-e", "DISPLAY=${localEnv:DISPLAY}", // ラズパイの画面にウィンドウを出す
+        "-v", "/tmp/.X11-unix:/tmp/.X11-unix", // 画面表示の通信路を繋ぐ
+        "-v", "/dev:/dev"        // カメラやシリアルポート(RS-232C)を全部繋ぐ
+    ],
+    // コンテナ起動時に自動で実行するコマンド（画面表示の許可設定など）
+    "postCreateCommand": "xhost +local:root || true"
+}

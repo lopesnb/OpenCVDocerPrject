@@ -1,0 +1,3 @@
+/workspaces/OpenCVDocerPrject/build/CMakeFiles/OpenCVExample.dir
+/workspaces/OpenCVDocerPrject/build/CMakeFiles/edit_cache.dir
+/workspaces/OpenCVDocerPrject/build/CMakeFiles/rebuild_cache.dir
